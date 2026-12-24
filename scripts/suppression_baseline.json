@@ -1,0 +1,46 @@
+{
+  "entries": [
+    {
+      "path": "newshomepages/extract/consolidate.py",
+      "tool": "ruff",
+      "rule": "BLE001",
+      "reason": "batch continues on any error",
+      "count": 1
+    },
+    {
+      "path": "newshomepages/extract/robotstxt.py",
+      "tool": "ruff",
+      "rule": "BLE001",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "newshomepages/extract/robotstxt.py",
+      "tool": "ty",
+      "rule": "missing-union-attribute",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "newshomepages/mosaic.py",
+      "tool": "ty",
+      "rule": "unscoped",
+      "reason": "",
+      "count": 1
+    },
+    {
+      "path": "scripts/worktree_bootstrap.py",
+      "tool": "ruff",
+      "rule": "S603",
+      "reason": "Commands are never shell strings.",
+      "count": 2
+    },
+    {
+      "path": "scripts/worktree_prune.py",
+      "tool": "ruff",
+      "rule": "S603",
+      "reason": "fixed git and gh argument lists, no shell",
+      "count": 1
+    }
+  ]
+}
