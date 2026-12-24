@@ -116,7 +116,54 @@ test: ## run all tests
 	@$(UV) pytest
 
 
-check: lint typecheck test ## run everything CI runs, before opening a pull request
+diff-check: ## check the diff for whitespace errors
+	@git diff --check
+
+
+dependency-check: ## check dependency declarations with Deptry
+	@$(UV) deptry .
+
+
+workflow-check: ## audit GitHub Actions workflows with Zizmor
+	@$(UV) zizmor .github/workflows
+
+
+suppression-check: ## fail if lint or type-check suppressions grew past the baseline
+	@$(UV) python scripts/check_suppression_inventory.py
+
+
+check: diff-check lint typecheck dependency-check workflow-check suppression-check test ## run everything CI runs, before opening a pull request
+
+
+docs-check: ## build the docs site and fail on warnings
+	$(call banner,       📚 Building docs 📚)
+	@$(UV) make site
+	@mkdir -p _site/_extra
+	@cd _site && $(UV) sphinx-build -M html . _build -W --keep-going
+
+
+verify: check docs-check ## run all local checks, including a strict docs build
+
+#
+# Worktrees
+#
+
+bootstrap: ## prepare this checkout and install locked dependencies
+	python3 scripts/worktree_bootstrap.py --uv uv
+	$(MAKE) link-skills
+
+
+link-skills: ## link .claude/skills to .github/skills so Claude Code finds the project skills
+	@if [ -e .claude/skills ] && [ ! -L .claude/skills ]; then \
+		echo ".claude/skills is a real folder, not a link. Move it aside first, then run make link-skills again." >&2; \
+		exit 1; \
+	fi
+	mkdir -p .claude
+	ln -sfn ../.github/skills .claude/skills
+
+
+prune-worktrees: ## list finished worktrees that are safe to remove (ARGS=--apply removes them)
+	python3 scripts/worktree_prune.py $(ARGS)
 
 #
 # Extras
@@ -137,6 +184,16 @@ help: ## Show this help. Example: make help
         help \
         format \
         lint \
-        mypy \
+        typecheck \
         test \
-		install
+        check \
+        verify \
+        diff-check \
+        dependency-check \
+        workflow-check \
+        suppression-check \
+        docs-check \
+        bootstrap \
+        link-skills \
+        prune-worktrees \
+        install

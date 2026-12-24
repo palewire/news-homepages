@@ -47,7 +47,18 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-dev = ["pre-commit", "setuptools-scm", "ty", "vulture"]
+dev = [
+    "check-manifest",
+    "click",
+    "deptry",
+    "pre-commit",
+    "ruff",
+    "setuptools-scm",
+    "twine",
+    "ty",
+    "vulture",
+    "zizmor",
+]
 test = [
     "pytest",
     "pytest-cov",
@@ -61,7 +72,7 @@ docs = [
     "myst-parser",
     "sphinxcontrib-napoleon",
     "sphinx-click",
-    "sphinx-palewire-theme==0.1.10",
+    "sphinx-palewire-theme==0.2.0",
 ]
 notebooks = ["jupyterlab", "ipywidgets"]
 
@@ -188,3 +199,11 @@ missing-attribute = "warn"
 possibly-missing-attribute = "warn"
 no-matching-overload = "ignore"
 unused-ignore-comment = "ignore"
+
+[tool.deptry]
+# These extras hold tools, not code the package imports.
+pep621_dev_dependency_groups = ["dev", "test", "docs", "notebooks"]
+
+[tool.deptry.per_rule_ignores]
+# The scripts/ helpers run only in development, so a dev dependency is enough.
+DEP004 = ["click"]

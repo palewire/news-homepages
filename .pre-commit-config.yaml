@@ -2,7 +2,7 @@
 # See https://pre-commit.com/hooks.html for more hooks
 repos:
 -   repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
     -   id: trailing-whitespace
         exclude: newshomepages/extensions/
@@ -12,7 +12,7 @@ repos:
         exclude: newshomepages/extensions/
     -   id: check-added-large-files
         args: ['--maxkb=10000']
-    -   id: check-byte-order-marker
+    -   id: fix-byte-order-marker
         exclude: newshomepages/extensions
     -   id: check-case-conflict
         exclude: newshomepages/extensions/
@@ -22,10 +22,35 @@ repos:
         exclude: newshomepages/extensions/
 
 -   repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.8.6
+    rev: v0.17.5
     hooks:
     -   id: ruff
         args: [--fix, --exit-non-zero-on-fix]
         exclude: newshomepages/extensions/
     -   id: ruff-format
         exclude: newshomepages/extensions/
+
+-   repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+    -   id: actionlint
+
+-   repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+    -   id: detect-secrets
+        exclude: >
+          (?x)^(
+            tests/.*|
+            uv.lock|
+            newshomepages/extensions/.*
+          )$
+
+-   repo: local
+    hooks:
+    -   id: zizmor
+        name: zizmor
+        entry: uv run zizmor .github/workflows
+        language: system
+        files: ^\.github/workflows/.*\.ya?ml$
+        pass_filenames: false

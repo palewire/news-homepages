@@ -1,0 +1,17 @@
+rules:
+  # Keep version-tagged Actions references until the project adopts SHA pinning.
+  unpinned-uses:
+    disable: true
+  # The nightly "Update website" workflow publishes the live site. Changes to it
+  # are deliberately left for a separate, reviewed pull request.
+  artipacked:
+    ignore:
+      - site.yml
+  excessive-permissions:
+    ignore:
+      - site.yml
+  # The PyPI release job uses a stored token. Moving to trusted publishing
+  # changes the release process, so it is left for the maintainer.
+  use-trusted-publishing:
+    ignore:
+      - continuous-deployment.yml
